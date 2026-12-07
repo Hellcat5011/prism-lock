@@ -1,0 +1,56 @@
+# prism-lock configuration
+#
+# Copy to ~/.config/prism-lock/config.toml (or pass another file with --config).
+# Every key is optional: a missing key keeps the value shown here.
+# Check a file with:  prism-lock --check-config
+
+# The design:
+#   classic    clock, user name and a password field that opens from a lock badge
+#   stencil    solid colour with the time cut out of it; unlocking flies through a digit
+#   sentence   the state of the machine as one line of text; words leave one by one
+#   aperture   a round window onto the wallpaper that opens as you type
+#   tide       a grey wallpaper that keys splash colour onto
+#   ink        a paper-white wallpaper that keys drop ink blots onto
+#   rings      the wallpaper cut into rings turned out of line; unlocking lines them up
+#   fireflies  the wallpaper at night, lit by a firefly per key
+#   halftone   the wallpaper as a dot screen whose dots swell as you type
+#   slits      the wallpaper cut into strips slid out of line; unlocking slides them back
+theme = "classic"
+
+# The side the clock and the password field sit on: "left" or "right".
+alignment = "left"
+
+# Picture behind the design ("~/" is your home folder). Empty: the background colour only.
+# Most designs are built from the picture and look best with one.
+wallpaper = ""
+
+# Font family of the text.
+font = "Inter"
+
+# 24-hour clock instead of 12-hour.
+clock_24h = false
+
+# Show SHUTDOWN, REBOOT and the session name on the lock screen.
+session_controls = true
+
+# What SHUTDOWN and REBOOT run (without systemd, for example ["loginctl", "poweroff"]).
+shutdown_command = ["systemctl", "poweroff"]
+reboot_command = ["systemctl", "reboot"]
+
+# Seconds without input before an open password field is cleared and closed.
+idle_clear_secs = 15
+
+[colors]
+# A JSON file of matugen-style colour names, read each time the screen locks, for example
+# a matugen template output. Flat ({"primary": "#8bd0f0", ...}) or matugen's own JSON export.
+# Names used: on_primary_container, primary, error, outline_variant, background,
+# primary_container.
+palette = ""
+
+# Single colours (#rrggbb) override the palette. Uncomment to set.
+# foreground = "#bee9ff"   # text
+# accent = "#8bd0f0"       # hover and the open password field
+# error = "#ffb4ab"        # wrong password
+# outline = "#40484c"      # the closed password field's border
+# background = "#0f1417"   # behind the wallpaper, or instead of it
+# container = "#004d64"    # the solid colour of the Stencil design

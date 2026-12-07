@@ -1,0 +1,3 @@
+#%PAM-1.0
+# Install as /etc/pam.d/prism-lock. Without it prism-lock uses the "login" service.
+auth       include      login
