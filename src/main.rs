@@ -83,6 +83,8 @@ pub(crate) struct Look {
     /// The solid colour of the Stencil design (`fg` reads on it).
     container: Rgba,
     right: bool,
+    /// `alignment = "center"`: every design but Classic (which keeps the left side) centres.
+    center: bool,
     session_controls: bool,
     font: String,
     wallpaper: Option<String>,
@@ -102,6 +104,7 @@ impl Look {
             background: cb::hex_to_rgba(&p.background, 1.0),
             container: cb::hex_to_rgba(&p.container, 1.0),
             right: cfg.alignment == "right",
+            center: cfg.alignment == "center",
             session_controls: cfg.session_controls,
             font: cfg.font.clone(),
             wallpaper: wallpaper.map(|p| p.to_string_lossy().into_owned()),

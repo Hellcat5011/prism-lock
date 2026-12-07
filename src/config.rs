@@ -16,7 +16,8 @@ pub const EXAMPLE: &str = include_str!("../docs/config.example.toml");
 pub struct Config {
     /// Design id: classic, stencil, sentence, aperture, tide, ink, rings, fireflies, halftone, slits.
     pub theme: String,
-    /// "left" or "right": the side the clock and the password field sit on (Classic).
+    /// "left", "center" or "right": where the clock, date and password field sit. Classic has
+    /// no centred layout and uses "left" for "center".
     pub alignment: String,
     /// Picture behind the design. Empty: the background colour only.
     pub wallpaper: String,
@@ -166,8 +167,10 @@ impl Config {
         if !THEMES.contains(&cfg.theme.as_str()) {
             problems.push(format!("unknown theme '{}' (one of: {}); using classic", cfg.theme, THEMES.join(", ")));
         }
-        if !matches!(cfg.alignment.as_str(), "left" | "right") {
-            problems.push(format!("alignment is \"left\" or \"right\", not '{}'", cfg.alignment));
+        if !matches!(cfg.alignment.as_str(), "left" | "center" | "right") {
+            problems.push(format!("alignment is \"left\", \"center\" or \"right\", not '{}'", cfg.alignment));
+        } else if cfg.alignment == "center" && cfg.theme == "classic" {
+            problems.push("alignment \"center\" does not apply to the classic theme; it uses \"left\"".into());
         }
         if !cfg.wallpaper.is_empty() && !expand(&cfg.wallpaper).is_file() {
             problems.push(format!("wallpaper '{}' is not a file", cfg.wallpaper));
@@ -275,6 +278,13 @@ mod tests {
         let (cfg, problems) = Config::parse("theem = \"tide\"\ntheme = \"ink\"\n[colors]\naccnt = \"#ffffff\"\n");
         assert_eq!(cfg.theme, "ink");
         assert_eq!(problems.len(), 2, "{problems:?}");
+    }
+
+    #[test]
+    fn center_is_for_every_design_but_classic() {
+        assert!(Config::parse("theme = \"ink\"\nalignment = \"center\"\n").1.is_empty());
+        assert_eq!(Config::parse("alignment = \"center\"\n").1.len(), 1);
+        assert_eq!(Config::parse("alignment = \"middle\"\n").1.len(), 1);
     }
 
     #[test]

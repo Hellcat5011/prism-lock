@@ -3,6 +3,7 @@
 # Copy to ~/.config/prism-lock/config.toml (or pass another file with --config).
 # Every key is optional: a missing key keeps the value shown here.
 # Check a file with:  prism-lock --check-config
+# Preview without locking:  prism-lock --render 1920x1080 /tmp/lock.png
 
 # The design:
 #   classic    clock, user name and a password field that opens from a lock badge
@@ -15,29 +16,52 @@
 #   fireflies  the wallpaper at night, lit by a firefly per key
 #   halftone   the wallpaper as a dot screen whose dots swell as you type
 #   slits      the wallpaper cut into strips slid out of line; unlocking slides them back
+# Examples:
+#   theme = "slits"
+#   theme = "fireflies"
 theme = "classic"
 
-# The side the clock and the password field sit on: "left" or "right".
+# Where the clock, date and password field sit: "left", "center" or "right".
+# "center" applies to every design except classic, which then stays on the left.
+# Examples:
+#   alignment = "right"
+#   alignment = "center"
 alignment = "left"
 
 # Picture behind the design ("~/" is your home folder). Empty: the background colour only.
-# Most designs are built from the picture and look best with one.
+# Most designs are built from the picture and look best with one. Any format gdk-pixbuf
+# can read (PNG, JPEG; WebP and AVIF when their loaders are installed).
+# Examples:
+#   wallpaper = "~/Pictures/wallpapers/mountains.jpg"
+#   wallpaper = "/usr/share/backgrounds/default.png"
 wallpaper = ""
 
-# Font family of the text.
+# Font family of the text (any family fontconfig knows: `fc-list : family`).
+# Examples:
+#   font = "JetBrains Mono"
+#   font = "Noto Sans"
 font = "Inter"
 
-# 24-hour clock instead of 12-hour.
+# 24-hour clock (13:45) instead of 12-hour (01:45).
+# Example:
+#   clock_24h = true
 clock_24h = false
 
 # Show SHUTDOWN, REBOOT and the session name on the lock screen.
+# Example:
+#   session_controls = false
 session_controls = true
 
-# What SHUTDOWN and REBOOT run (without systemd, for example ["loginctl", "poweroff"]).
+# What SHUTDOWN and REBOOT run: the program, then its arguments.
+# Examples (without systemd, with elogind):
+#   shutdown_command = ["loginctl", "poweroff"]
+#   reboot_command = ["loginctl", "reboot"]
 shutdown_command = ["systemctl", "poweroff"]
 reboot_command = ["systemctl", "reboot"]
 
 # Seconds without input before an open password field is cleared and closed.
+# Example:
+#   idle_clear_secs = 30
 idle_clear_secs = 15
 
 [colors]
@@ -45,6 +69,8 @@ idle_clear_secs = 15
 # a matugen template output. Flat ({"primary": "#8bd0f0", ...}) or matugen's own JSON export.
 # Names used: on_primary_container, primary, error, outline_variant, background,
 # primary_container.
+# Example:
+#   palette = "~/.config/matugen/colors.json"
 palette = ""
 
 # Single colours (#rrggbb) override the palette. Uncomment to set.
