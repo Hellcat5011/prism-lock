@@ -79,6 +79,8 @@ const KEYS: &[&str] = &[
     "colors",
 ];
 const COLOR_KEYS: &[&str] = &["palette", "foreground", "accent", "error", "outline", "background", "container"];
+/// `alignment = "center"` with the classic theme (reported, then the left side is used).
+pub const CENTER_ON_CLASSIC: &str = "alignment \"center\" does not apply to the classic theme; it uses \"left\"";
 pub const THEMES: &[&str] = &["classic", "stencil", "sentence", "aperture", "tide", "ink", "rings", "fireflies", "halftone", "slits"];
 
 /// The resolved colours the designs draw with (hex strings).
@@ -170,7 +172,7 @@ impl Config {
         if !matches!(cfg.alignment.as_str(), "left" | "center" | "right") {
             problems.push(format!("alignment is \"left\", \"center\" or \"right\", not '{}'", cfg.alignment));
         } else if cfg.alignment == "center" && cfg.theme == "classic" {
-            problems.push("alignment \"center\" does not apply to the classic theme; it uses \"left\"".into());
+            problems.push(CENTER_ON_CLASSIC.into());
         }
         if !cfg.wallpaper.is_empty() && !expand(&cfg.wallpaper).is_file() {
             problems.push(format!("wallpaper '{}' is not a file", cfg.wallpaper));

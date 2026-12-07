@@ -1113,12 +1113,17 @@ fn parse_args() -> Result<Args, String> {
 
 /// The configuration with the command line's overrides; problems go to stderr.
 fn load_config(args: &Args) -> Config {
-    let (mut cfg, problems) = Config::load(args.config.as_deref());
-    for p in &problems {
-        eprintln!("[prism-lock] config: {p}");
-    }
+    let (mut cfg, mut problems) = Config::load(args.config.as_deref());
+    // `--theme` decides whether "center" meets the classic theme, not the file's `theme`.
     if let Some(t) = &args.theme {
         cfg.theme = t.clone();
+        problems.retain(|p| !p.ends_with(config::CENTER_ON_CLASSIC));
+        if cfg.theme == "classic" && cfg.alignment == "center" {
+            problems.push(config::CENTER_ON_CLASSIC.into());
+        }
+    }
+    for p in &problems {
+        eprintln!("[prism-lock] config: {p}");
     }
     if let Some(i) = &args.image {
         cfg.wallpaper = i.clone();

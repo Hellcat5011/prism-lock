@@ -1171,12 +1171,8 @@ unsafe fn aperture(c: &mut Ctx, layers: &Layers) {
     let (cr, s, l) = (c.cr, c.s, c.l);
     let (w, h) = (c.w, c.h);
     // The window and the time under it sit toward the configured side.
-    let cx = match c.side() {
-        Align::Left => w * 0.32,
-        Align::Center => w / 2.0,
-        Align::Right => w * 0.68,
-    };
-    let cy = h * 0.40;
+    // The window stays in the middle; only the time, date and prompt follow `alignment`.
+    let (cx, cy) = (w / 2.0, h * 0.40);
     let base = h * 0.235;
     let closing = c.closing_t();
     let open = closing.map_or(0.0, |t| progress((0.62, 1.0), t));
@@ -1209,11 +1205,12 @@ unsafe fn aperture(c: &mut Ctx, layers: &Layers) {
     if ink.3 > 0.0 {
         let y = h * 0.775;
         let cf = l.f("Medium", c.px(40.0));
-        let (tw, th) = text_size(cr, &s.clock, &cf);
-        c.text(cx - tw / 2.0, y, &s.clock, &cf, ink, false);
+        let (_, th) = text_size(cr, &s.clock, &cf);
+        let (side, x) = (c.side(), c.edge(c.px(96.0)));
+        c.text_at(x, y, side, &s.clock, &cf, ink, false);
         let df = l.f("Bold", c.px(11.0));
-        c.spaced_at(cx, y + th + c.px(4.0), Align::Center, &s.date, &df, alpha(ink, 0.6), c.px(4.0), false);
-        c.prompt(cx, y + th + c.px(52.0), Align::Center, ink, false);
+        c.spaced_at(x, y + th + c.px(4.0), side, &s.date, &df, alpha(ink, 0.6), c.px(4.0), false);
+        c.prompt(x, y + th + c.px(52.0), side, ink, false);
         c.footer(ink, false);
     }
 }
